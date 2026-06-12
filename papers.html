@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>UDSM Past Papers</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f6f9;
+}
+
+header{
+background:linear-gradient(
+90deg,
+#0066ff,
+#ff0000,
+#ffcc00,
+#00aa44
+);
+color:white;
+text-align:center;
+padding:25px;
+}
+
+.container{
+width:90%;
+margin:auto;
+padding:20px;
+}
+
+.section{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+h2{
+color:#003399;
+margin-bottom:15px;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+padding:12px 20px;
+background:#ff0000;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#cc0000;
+}
+
+.paper{
+padding:15px;
+margin-bottom:10px;
+background:#f8f8f8;
+border-left:5px solid #003399;
+border-radius:5px;
+}
+
+.download-btn{
+display:inline-block;
+margin-top:10px;
+background:#003399;
+color:white;
+padding:8px 15px;
+text-decoration:none;
+border-radius:5px;
+}
+
+.back-btn{
+display:inline-block;
+background:#003399;
+color:white;
+padding:12px 20px;
+text-decoration:none;
+border-radius:5px;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>UDSM CONNECT</h1>
+<p>Past Papers Repository</p>
+</header>
+
+<div class="container">
+
+<div class="section">
+
+<h2>🔍 Search Past Papers</h2>
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search e.g IS 131, BN 111, CH 121">
+
+<select id="collegeFilter">
+
+<option value="">All Colleges</option>
+
+<option value="CoICT">CoICT</option>
+<option value="CoNAS">CoNAS</option>
+<option value="CoET">CoET</option>
+<option value="CoHU">CoHU</option>
+<option value="CoSS">CoSS</option>
+<option value="UDBS">UDBS</option>
+<option value="CoAF">CoAF</option>
+
+</select>
+
+<button onclick="searchPapers()">
+Search
+</button>
+
+</div>
+
+<div class="section">
+
+<h2>📤 Upload Past Paper</h2>
+
+<input
+type="file"
+accept=".pdf,.doc,.docx">
+
+<button>
+Upload Paper
+</button>
+
+<p>
+(Currently local upload only.
+Database connection will be added later.)
+</p>
+
+</div>
+
+<div class="section">
+
+<h2>📚 Available Past Papers</h2>
+
+<div class="paper" data-college="CoICT">
+<h3>IS 131 - Introduction to Information Systems</h3>
+<p>College: CoICT</p>
+<a href="#" class="download-btn">
+Download
+</a>
+</div>
+
+<div class="paper" data-college="CoICT">
+<h3>CS 174 - Computer Programming in C</h3>
+<p>College: CoICT</p>
+<a href="#" class="download-btn">
+Download
+</a>
+</div>
+
+<div class="paper" data-college="CoNAS">
+<h3>BN 111 - Introduction to Plant Biology</h3>
+<p>College: CoNAS</p>
+<a href="#" class="download-btn">
+Download
+</a>
+</div>
+
+<div class="paper" data-college="CoNAS">
+<h3>CH 121 - Physical Chemistry I</h3>
+<p>College: CoNAS</p>
+<a href="#" class="download-btn">
+Download
+</a>
+</div>
+
+<div class="paper" data-college="CoNAS">
+<h3>MC 201 - General Microbiology</h3>
+<p>College: CoNAS</p>
+<a href="#" class="download-btn">
+Download
+</a>
+</div>
+
+<div class="paper" data-college="CoNAS">
+<h3>BL 111 - Cell Biology and Genetics</h3>
+<p>College: CoNAS</p>
+<a href="#" class="download-btn">
+Download
+</a>
+</div>
+
+<div class="paper" data-college="CoET">
+<h3>EE 112 - Electrical Engineering Fundamentals</h3>
+<p>College: CoET</p>
+<a href="#" class="download-btn">
+Download
+</a>
+</div>
+
+<div class="paper" data-college="CoET">
+<h3>ME 101 - Engineering Drawing</h3>
+<p>College: CoET</p>
+<a href="#" class="download-btn">
+Download
+</a>
+</div>
+
+<div class="paper" data-college="CoHU">
+<h3>HI 103 - History</h3>
+<p>College: CoHU</p>
+<a href="#" class="download-btn">
+Download
+</a>
+</div>
+
+<div class="paper" data-college="CoSS">
+<h3>ST 113 - Basic Statistics</h3>
+<p>College: CoSS</p>
+<a href="#" class="download-btn">
+Download
+</a>
+</div>
+
+<div class="paper" data-college="UDBS">
+<h3>AC 100 - Principles of Accounting</h3>
+<p>College: UDBS</p>
+<a href="#" class="download-btn">
+Download
+</a>
+</div>
+
+<div class="paper" data-college="CoAF">
+<h3>AQ 101 - Introduction to Aquaculture</h3>
+<p>College: CoAF</p>
+<a href="#" class="download-btn">
+Download
+</a>
+</div>
+
+</div>
+
+<a href="index.html" class="back-btn">
+⬅ Back Home
+</a>
+
+</div>
+
+<script>
+
+function searchPapers(){
+
+let input =
+document.getElementById("searchInput")
+.value.toUpperCase();
+
+let college =
+document.getElementById("collegeFilter")
+.value;
+
+let papers =
+document.querySelectorAll(".paper");
+
+papers.forEach(function(paper){
+
+let text =
+paper.innerText.toUpperCase();
+
+let collegeMatch =
+college === "" ||
+paper.dataset.college === college;
+
+let textMatch =
+text.indexOf(input) > -1;
+
+if(textMatch && collegeMatch){
+
+paper.style.display="block";
+
+}else{
+
+paper.style.display="none";
+
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

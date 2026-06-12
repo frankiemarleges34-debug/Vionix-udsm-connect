@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>UDSM CONNECT</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f4f6f9;
+}
+
+header{
+background:linear-gradient(
+90deg,
+#0066ff,
+#ff0000,
+#ffcc00,
+#00aa44
+);
+color:white;
+text-align:center;
+padding:30px;
+}
+
+header h1{
+font-size:40px;
+}
+
+nav{
+background:#003399;
+padding:15px;
+text-align:center;
+position:sticky;
+top:0;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:15px;
+font-weight:bold;
+}
+
+nav a:hover{
+color:yellow;
+}
+
+.hero{
+padding:60px 20px;
+text-align:center;
+background:white;
+}
+
+.hero h2{
+font-size:35px;
+color:#003399;
+}
+
+.hero p{
+margin-top:15px;
+font-size:18px;
+}
+
+.btn{
+background:#ff0000;
+color:white;
+padding:12px 25px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+margin-top:20px;
+}
+
+.container{
+width:90%;
+margin:auto;
+}
+
+.section{
+background:white;
+padding:25px;
+margin:25px 0;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.section h2{
+margin-bottom:15px;
+color:#003399;
+}
+
+.cards{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+margin:30px 0;
+}
+
+.card{
+background:white;
+width:300px;
+padding:20px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+input, textarea{
+width:100%;
+padding:12px;
+margin-top:10px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+padding:10px 20px;
+background:#ff0000;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#cc0000;
+}
+
+.chat-box{
+height:200px;
+overflow-y:auto;
+border:1px solid #ccc;
+padding:10px;
+margin-bottom:10px;
+border-radius:5px;
+}
+
+.whatsapp-btn{
+display:inline-block;
+background:#25D366;
+color:white;
+padding:12px 25px;
+text-decoration:none;
+border-radius:8px;
+font-weight:bold;
+}
+
+footer{
+background:#003399;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:30px;
+}
+
+ul{
+padding-left:20px;
+}
+
+@media(max-width:768px){
+
+.cards{
+flex-direction:column;
+align-items:center;
+}
+
+header h1{
+font-size:28px;
+}
+
+.hero h2{
+font-size:25px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>UDSM CONNECT</h1>
+<p>Share Notes • Past Papers • Student Connections</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#notes">Notes</a>
+<a href="#papers">Past Papers</a>
+<a href="#chat">Chat</a>
+<a href="#login">Login</a>
+<a href="#admin">Admin</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>Welcome UDSM Students</h2>
+<p>The best place to share notes, past papers and connect with fellow students.</p>
+<button class="btn"
+onclick="window.location.href='chat.html'">
+Join Community
+</button>
+</section>
+
+<div class="container">
+
+<div class="cards">
+
+<div class="card">
+<h3>📚 Notes</h3>
+<p>Upload and download academic notes.</p>
+</div>
+
+<div class="card">
+<h3>📝 Past Papers</h3>
+<p>Access previous examination papers.</p>
+</div>
+
+<div class="card">
+<h3>💬 Student Chat</h3>
+<p>Connect with students from different colleges.</p>
+</div>
+
+</div>
+
+<section class="section">
+
+<h2>🔍 Search</h2>
+
+<input type="text" placeholder="Search notes, courses or past papers">
+
+</section>
+
+<section class="section" id="notes">
+
+<h2>📚 Course Notes</h2>
+
+<ul>
+<li>BSc Computer Science</li>
+<li>Bsc Geology</li>
+<li>Bsc In Applied Microbiology and Chemistry</li>
+<li>Bsc In Microbiology</li>
+<li>Bsc Electrical Engineering</li>
+<li>BSc Information Systems</li>
+<li>BSc Statistics</li>
+<li>BSc Molecular Biology & Biotechnology</li>
+<li>Bachelor of Commerce</li>
+<li>Bachelor of Laws (LLB)</li>
+<li>Bachelor of Education</li>
+<li>BSc Environmental Science</li>
+<li>BSc Applied Zoology</li>
+<li>BSc Biotechnology</li>
+</ul>
+
+<button onclick="window.location.href='courses.html'">
+All Courses
+</button>
+</section>
+
+<section class="section" id="papers">
+
+<h2>📝 Past Papers</h2>
+
+<ul>
+<li>IS 131</li>
+<li>CH 117</li>
+<li>BIO 101</li>
+<li>ST 101</li>
+<li>EF 101</li>
+<li>MBB 201</li>
+<li>MBB 301</li>
+</ul>
+<button onclick="window.location.href='papers.html'">
+All Past Papers
+</button>
+
+
+</section>
+
+<section class="section" id="chat">
+
+<h2>💬 Student Chat</h2>
+
+<div class="chat-box" id="chatBox">
+
+<p><b>Admin:</b> Welcome to UDSM Connect.</p>
+
+</div>
+
+<input type="text" id="message" placeholder="Type message">
+
+<button onclick="sendMessage()">Send</button>
+
+</section>
+
+<section class="section" id="login">
+
+<h2>🔐 Login</h2>
+
+<input type="text" placeholder="Username">
+
+<input type="password" placeholder="Password">
+
+<button>Login</button>
+
+</section>
+
+<section class="section" id="admin">
+
+<h2>👨‍💻 Website Administrator</h2>
+
+<p><strong>Name:</strong> Frank Vionix</p>
+
+<p>Founder and Administrator of UDSM Connect.</p>
+
+<p>Helping students share academic resources and build connections.</p>
+
+</section>
+
+<section class="section">
+
+<h2>📞 Contact Admin</h2>
+
+<a
+href="https://wa.me/255753788921"
+target="_blank"
+class="whatsapp-btn">
+
+Chat on WhatsApp
+
+</a>
+
+</section>
+
+</div>
+
+<footer>
+
+<p>© 2026 UDSM CONNECT</p>
+
+<p>Developed & Managed by Frank Vionix</p>
+
+</footer>
+
+<script>
+
+function sendMessage(){
+
+let msg =
+document.getElementById("message").value;
+
+if(msg!=""){
+
+document.getElementById("chatBox").innerHTML +=
+"<p><b>You:</b> "+msg+"</p>";
+
+document.getElementById("message").value="";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

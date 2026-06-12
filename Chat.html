@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>UDSM Community Chat</title>
+
+<!-- ✅ Firebase SDK (v9 compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#ece5dd;
+}
+
+.header{
+background:#003399;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.online{
+font-size:14px;
+color:#90ee90;
+}
+
+.chat-container{
+height:70vh;
+overflow-y:auto;
+padding:20px;
+padding-bottom:80px;
+}
+
+.message{
+background:white;
+padding:12px;
+margin-bottom:10px;
+border-radius:10px;
+max-width:75%;
+box-shadow:0 1px 5px rgba(0,0,0,0.1);
+}
+
+.you{
+background:#dcf8c6;
+margin-left:auto;
+}
+
+.time{
+font-size:12px;
+color:gray;
+margin-top:5px;
+}
+
+.reply-box{
+font-size:13px;
+color:#003399;
+margin-bottom:5px;
+border-left:3px solid #003399;
+padding-left:6px;
+}
+
+.input-area{
+position:fixed;
+bottom:0;
+width:100%;
+background:white;
+padding:10px;
+display:flex;
+gap:5px;
+box-shadow:0 -2px 10px rgba(0,0,0,0.1);
+}
+
+.input-area input{
+flex:1;
+padding:12px;
+border:1px solid #ccc;
+border-radius:25px;
+}
+
+.input-area button{
+padding:12px 18px;
+background:#003399;
+color:white;
+border:none;
+border-radius:25px;
+cursor:pointer;
+}
+
+.top-actions{
+padding:10px;
+background:white;
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+align-items:center;
+}
+
+.top-actions button{
+padding:10px;
+border:none;
+background:#ff0000;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* Online counter badge */
+#onlineCount{
+font-size:13px;
+color:#003399;
+font-weight:bold;
+margin-left:auto;
+}
+
+/* DARK MODE */
+body.dark{
+background:#1a1a2e;
+color:#e0e0e0;
+}
+
+body.dark .header{
+background:#0a0a1a;
+}
+
+body.dark .top-actions{
+background:#16213e;
+}
+
+body.dark .message{
+background:#2a2a3e;
+color:#e0e0e0;
+box-shadow:0 1px 5px rgba(0,0,0,0.4);
+}
+
+body.dark .you{
+background:#1a3a2e;
+}
+
+body.dark .input-area{
+background:#16213e;
+}
+
+body.dark .input-area input{
+background:#2a2a3e;
+color:#e0e0e0;
+border:1px solid #444;
+}
+
+body.dark .time{
+color:#aaa;
+}
+
+body.dark .reply-box{
+color:#7799ff;
+border-left-color:#7799ff;
+}
+
+body.dark #onlineCount{
+color:#7799ff;
+}
+
+/* REACTIONS */
+.react-bar{
+display:flex;
+gap:5px;
+margin-top:6px;
+flex-wrap:wrap;
+}
+
+.react-btn{
+background:none;
+border:1px solid #ddd;
+border-radius:20px;
+padding:2px 8px;
+font-size:13px;
+cursor:pointer;
+transition:transform 0.1s;
+}
+
+.react-btn:hover{
+transform:scale(1.2);
+}
+
+.react-btn.active{
+background:#e8f0fe;
+border-color:#003399;
+}
+
+body.dark .react-btn{
+border-color:#444;
+color:#e0e0e0;
+}
+
+body.dark .react-btn.active{
+background:#1a2a4e;
+border-color:#7799ff;
+}
+
+/* FILE UPLOAD */
+.file-msg img{
+max-width:200px;
+border-radius:8px;
+margin-top:6px;
+display:block;
+cursor:pointer;
+}
+
+.file-msg a{
+display:inline-block;
+margin-top:6px;
+padding:6px 12px;
+background:#003399;
+color:white;
+border-radius:8px;
+text-decoration:none;
+font-size:13px;
+}
+
+.file-msg a:hover{
+background:#0044cc;
+}
+
+body.dark .file-msg a{
+background:#334499;
+}
+
+/* FILE BUTTON */
+.attach-btn{
+background:none;
+border:none;
+font-size:22px;
+cursor:pointer;
+padding:0 6px;
+color:#003399;
+}
+
+body.dark .attach-btn{
+color:#7799ff;
+}
+
+/* Loading indicator */
+#loadingMsg{
+text-align:center;
+padding:20px;
+color:#888;
+font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<div>
+  <h2>UDSM Community Chat</h2>
+  <div class="online" id="onlineStatus">● Students Online</div>
+  <div id="userDisplay" style="font-size:13px;color:#90ee90;margin-top:3px;"></div>
+</div>
+
+<button onclick="window.location.href='index.html'">Home</button>
+<button onclick="toggleDark()" id="darkBtn">🌙 Dark</button>
+
+</div>
+
+<div class="top-actions">
+
+  <button onclick="mentionUser()">@Mention</button>
+  <button onclick="replyUser()">Reply</button>
+  <button onclick="clearChat()" style="background:#888;">🗑 Clear Chat</button>
+  <span id="onlineCount"></span>
+
+</div>
+
+<div class="chat-container" id="chatBox">
+  <div id="loadingMsg">⏳ Inapakia messages...</div>
+</div>
+
+<div class="input-area">
+  <input type="file" id="fileInput" style="display:none" onchange="handleFile(this)">
+  <button class="attach-btn" onclick="document.getElementById('fileInput').click()">📎</button>
+  <input type="text" id="messageInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendMessage()">
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+
+// ============================================================
+// 🔥 FIREBASE CONFIGURATION
+// Badilisha maadili haya na ya project yako ya Firebase:
+// Firebase Console → Project Settings → Your apps → SDK setup
+// ============================================================
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT_ID.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+// Washa Firebase
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const messagesRef = db.ref("udsm_chat/messages");
+const onlineRef   = db.ref("udsm_chat/online");
+
+// ============================================================
+
+let replyTo = "";
+let username = "";
+let myOnlineRef = null;
+
+window.onload = function(){
+
+  // Jina la mtumiaji
+  let name = localStorage.getItem("udsm_username");
+  if(!name){
+    name = prompt("Ingiza jina lako la kuingia chat:");
+    if(!name || name.trim() === "") name = "Mgeni";
+    localStorage.setItem("udsm_username", name);
+  }
+  username = name;
+  document.getElementById("userDisplay").textContent = "👤 " + username;
+
+  // Dark mode
+  if(localStorage.getItem("udsm_dark") === "true"){
+    document.body.classList.add("dark");
+    document.getElementById("darkBtn").textContent = "☀️ Light";
+  }
+
+  // Onyesha mtumiaji kama "online"
+  setOnlinePresence();
+
+  // Sikiliza messages kutoka Firebase (real-time)
+  listenMessages();
+
+};
+
+// ── Presence: onyesha watu wanaoonline ──────────────────────
+function setOnlinePresence(){
+  myOnlineRef = onlineRef.child(username.replace(/[.#$[\]]/g,"_"));
+  myOnlineRef.set(true);
+  myOnlineRef.onDisconnect().remove();
+
+  onlineRef.on("value", function(snap){
+    let count = snap.numChildren();
+    document.getElementById("onlineCount").textContent = "🟢 " + count + " online";
+  });
+}
+
+// ── Sikiliza messages kwa wakati halisi ──────────────────────
+function listenMessages(){
+  messagesRef.on("value", function(snap){
+    let chatBox = document.getElementById("chatBox");
+    chatBox.innerHTML = "";  // futa zamani, chora upya
+
+    if(!snap.exists()){
+      chatBox.innerHTML = '<div id="loadingMsg" style="text-align:center;padding:20px;color:#888;">Hakuna messages bado. Kuwa wa kwanza! 👋</div>';
+      return;
+    }
+
+    snap.forEach(function(child){
+      let m = child.val();
+      let msgEl = buildMessageElement(m, child.key);
+      chatBox.appendChild(msgEl);
+    });
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+  });
+}
+
+// ── Jenga kipande cha HTML cha message ──────────────────────
+function buildMessageElement(m, key){
+  let div = document.createElement("div");
+  div.classList.add("message");
+  div.id = key;
+  if(m.sender === username) div.classList.add("you");
+
+  let replyHtml = m.replyTo
+    ? `<div class="reply-box">↩ Kujibu: ${escHtml(m.replyTo)}</div>`
+    : "";
+
+  let contentHtml = "";
+  if(m.type === "image"){
+    contentHtml = `<div class="file-msg"><img src="${m.content}" onclick="window.open(this.src)"></div>`;
+  } else if(m.type === "file"){
+    contentHtml = `<div class="file-msg"><a href="${m.content}" download="${escHtml(m.fileName)}">📄 ${escHtml(m.fileName)}</a></div>`;
+  } else {
+    contentHtml = `<p>${escHtml(m.text)}</p>`;
+  }
+
+  // Reactions kutoka Firebase
+  let reactions = m.reactions || {};
+  let reactBar = buildReactBar(key, reactions);
+
+  div.innerHTML =
+    replyHtml +
+    `<b>${escHtml(m.sender)}</b>` +
+    contentHtml +
+    `<div class="time">${m.time}</div>` +
+    reactBar;
+
+  return div;
+}
+
+function buildReactBar(msgKey, reactions){
+  let emojis = ["👍","❤️","😂","🔥"];
+  let html = '<div class="react-bar">';
+  emojis.forEach(function(emoji){
+    let emojiKey = emojiToKey(emoji);
+    let users = reactions[emojiKey] || {};
+    let count = Object.keys(users).length;
+    let isMine = users[usernameKey()] ? true : false;
+    html += `<button class="react-btn${isMine?" active":""}" onclick="toggleReact('${msgKey}','${emojiKey}','${emoji}',this)">${emoji} <span>${count}</span></button>`;
+  });
+  html += '</div>';
+  return html;
+}
+
+// ── Reactions (zinahifadhiwa Firebase per-user) ──────────────
+function toggleReact(msgKey, emojiKey, emoji, btn){
+  let reactRef = messagesRef.child(msgKey).child("reactions").child(emojiKey).child(usernameKey());
+  let isActive = btn.classList.contains("active");
+  if(isActive){
+    reactRef.remove();
+  } else {
+    reactRef.set(true);
+  }
+  // UI itabadilika automatically kupitia listener wa Firebase
+}
+
+// ── Tuma message ya maandishi ─────────────────────────────────
+function sendMessage(){
+  let input = document.getElementById("messageInput");
+  let msg = input.value.trim();
+  if(msg === "") return;
+
+  let time = new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+
+  let data = {
+    sender: username,
+    text: msg,
+    time: time,
+    type: "text",
+    timestamp: firebase.database.ServerValue.TIMESTAMP
+  };
+
+  if(replyTo !== "") {
+    data.replyTo = replyTo;
+    replyTo = "";
+  }
+
+  messagesRef.push(data);
+  input.value = "";
+}
+
+// ── Tuma file/picha ──────────────────────────────────────────
+function handleFile(input){
+  let file = input.files[0];
+  if(!file) return;
+
+  let reader = new FileReader();
+  let time = new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+
+  reader.onload = function(e){
+    let data = {
+      sender: username,
+      time: time,
+      timestamp: firebase.database.ServerValue.TIMESTAMP
+    };
+
+    if(file.type.startsWith("image/")){
+      data.type = "image";
+      data.content = e.target.result;
+    } else {
+      data.type = "file";
+      data.content = e.target.result;
+      data.fileName = file.name;
+    }
+
+    messagesRef.push(data);
+  };
+
+  reader.readAsDataURL(file);
+  input.value = "";
+}
+
+// ── Clear Chat (inafuta Firebase pia) ────────────────────────
+function clearChat(){
+  if(confirm("Futa messages zote kwa watu wote?")){
+    messagesRef.remove();
+  }
+}
+
+// ── @Mention ─────────────────────────────────────────────────
+function mentionUser(){
+  let user = prompt("Enter username:");
+  if(user){
+    document.getElementById("messageInput").value += "@" + user + " ";
+    document.getElementById("messageInput").focus();
+  }
+}
+
+// ── Reply ────────────────────────────────────────────────────
+function replyUser(){
+  replyTo = prompt("Reply to which user?") || "";
+  if(replyTo){
+    document.getElementById("messageInput").placeholder = "↩ Kujibu " + replyTo + "...";
+    document.getElementById("messageInput").focus();
+  }
+}
+
+// ── Dark Mode ────────────────────────────────────────────────
+function toggleDark(){
+  let isDark = document.body.classList.toggle("dark");
+  localStorage.setItem("udsm_dark", isDark);
+  document.getElementById("darkBtn").textContent = isDark ? "☀️ Light" : "🌙 Dark";
+}
+
+// ── Helper functions ─────────────────────────────────────────
+function escHtml(str){
+  if(!str) return "";
+  return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function emojiToKey(emoji){
+  let map = {"👍":"thumbs","❤️":"heart","😂":"laugh","🔥":"fire"};
+  return map[emoji] || emoji;
+}
+
+function usernameKey(){
+  return username.replace(/[.#$[\]]/g,"_");
+}
+
+</script>
+
+</body>
+</html>
